@@ -1,0 +1,187 @@
+/* AudioMixdown project page. Domain colors follow the paper's teaser figure. */
+:root {
+  --ink: #1f2a3c;          /* primary text, AudioMixdown */
+  --ink-2: #4b5563;        /* secondary text */
+  --muted: #6b7280;
+  --rule: #e5e7eb;
+  --surface: #ffffff;
+  --surface-2: #f6f7f9;
+  --sfx: #d8a030;
+  --ins: #b84a62;
+  --bgm: #4f79c4;          /* one step darker than the teaser's #85a6dd: distinct from gray, 4.3:1 on white */
+  --tip: #1d5fbf;          /* listening tip: a darker blue than --bgm, so it doesn't read as a domain label; 6.1:1 on white */
+  --radius: 10px;
+  --wide: 1180px;
+  --narrow: 820px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--surface);
+  font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+img { max-width: 100%; height: auto; }
+a { color: var(--ink); }
+h1, h2, h3 { line-height: 1.25; }
+h2 { font-size: 1.6rem; margin: 2.8rem 0 0.8rem; }
+h3 { font-size: 1.15rem; margin: 1.8rem 0 0.5rem; }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+.container { max-width: var(--wide); margin: 0 auto; padding: 0 24px; }
+.narrow { max-width: var(--narrow); margin-left: auto; margin-right: auto; }
+.lead { margin-bottom: 0.4rem; }
+.note { color: var(--ink-2); font-size: 0.93rem; }
+.note.listening-tip { color: var(--tip); font-weight: 600; margin-top: -0.4rem; }
+
+/* Hero */
+.hero { padding: 64px 0 16px; text-align: center; }
+.eyebrow { color: var(--muted); font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; margin: 0 0 12px; }
+.hero h1 { font-size: clamp(1.5rem, 3.2vw, 2.25rem); font-weight: 650; margin: 0 0 16px; }
+.hero h1 .name { font-size: 1.35em; font-weight: 750; letter-spacing: -0.01em; }
+.authors { color: var(--ink); font-size: 1.05rem; margin: 0 0 4px; }
+.author { white-space: nowrap; }
+.affiliations { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; color: var(--ink-2); font-size: 0.92rem; margin: 0 0 20px; }
+.authors sup, .affiliations sup { font-size: 0.7em; line-height: 0; margin-left: 1px; }
+.affiliations sup { margin: 0 2px 0 0; }
+.links { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 999px;
+  background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; font-size: 0.95rem;
+}
+.btn:hover { background: #2f3d55; }
+.btn.disabled { background: var(--surface-2); color: var(--muted); border: 1px solid var(--rule); cursor: default; }
+.btn span { font-size: 0.75rem; font-weight: 500; }
+
+/* Overview */
+.figure { margin: 24px auto; text-align: center; }
+.figure img { border-radius: 6px; }
+figcaption { color: var(--ink-2); font-size: 0.88rem; text-align: left; margin-top: 10px; }
+.glance { margin: 8px auto 0; padding-left: 1.2em; }
+.glance li { margin: 0 0 8px; padding-left: 2px; }
+
+/* Cards */
+.cards { display: grid; gap: 12px; margin: 10px 0 16px; }
+.cards.three { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.card { border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 14px; }
+.card h3 { margin: 0 0 4px; font-size: 0.98rem; }
+.card p { margin: 0; font-size: 0.9rem; color: var(--ink-2); }
+
+/* Controls (segmented buttons) */
+.controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin: 18px 0 12px; }
+.controls.left { justify-content: flex-start; margin-top: 0; }
+.segmented { display: inline-flex; border: 1px solid var(--rule); border-radius: 999px; padding: 3px; background: var(--surface-2); }
+.segmented button {
+  border: 0; background: transparent; color: var(--ink-2); font: inherit; font-size: 0.92rem;
+  padding: 6px 14px; border-radius: 999px; cursor: pointer;
+}
+.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--ink); font-weight: 600; box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+.segmented button:focus-visible { outline: 2px solid var(--ink); outline-offset: 1px; }
+.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+
+/* Listening examples: ground truth on the left, the six models in a 2 x 3 grid on the right */
+.prompt {
+  max-width: var(--narrow); margin: 0 auto 16px; padding: 10px 14px;
+  border-left: 3px solid var(--rule); background: var(--surface-2); border-radius: 0 6px 6px 0;
+  font-size: 0.95rem; color: var(--ink-2);
+}
+.prompt q { color: var(--ink); }
+.demo-layout { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); align-items: center; }
+.demo-gt { padding-right: 14px; border-right: 1px solid var(--rule); }
+/* The six models arrive in the paper's order and fill the grid column by column:
+   MMAudio, ThinkSound, AudioX on top; HunyuanVideo-Foley, PrismAudio, AudioMixdown below. */
+.demo-grid { display: grid; gap: 12px; grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, auto); grid-auto-flow: column; }
+.clip { margin: 0; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+.clip video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #000; object-fit: contain; }
+.clip figcaption { margin: 0; padding: 7px 10px; font-size: 0.88rem; color: var(--ink); display: flex; justify-content: space-between; gap: 8px; }
+.clip figcaption small { color: var(--muted); }
+.clip.ours { border: 2px solid var(--ink); }
+.clip.ours figcaption { font-weight: 650; }
+
+/* Charts */
+.chart-figure { margin: 14px auto 22px; }
+.chart svg.viz { display: block; width: 100%; height: auto; font-family: inherit; overflow: visible; }
+.chart.two-panels { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.viz .row-bg { transition: fill 0.1s; }
+.viz g.hit { cursor: default; outline: none; }
+.viz g.hit:hover .row-bg, .viz g.hit:focus .row-bg { fill: #f1f3f6; fill-opacity: 1; }
+.viz g.hit:focus-visible .row-bg { stroke: var(--ink); stroke-width: 1; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0 8px; font-size: 0.88rem; color: var(--ink-2); }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.key-svg { flex: none; overflow: visible; }
+
+.tooltip {
+  position: fixed; z-index: 10; pointer-events: none; max-width: 320px;
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); padding: 8px 10px; font-size: 0.84rem;
+}
+.tip-title { color: var(--muted); margin-bottom: 4px; }
+.tip-row { display: flex; align-items: center; gap: 8px; color: var(--ink-2); line-height: 1.5; }
+.tip-row b { color: var(--ink); font-variant-numeric: tabular-nums; min-width: 3.6em; }
+.tip-row.strong span:last-child { color: var(--ink); font-weight: 650; }
+
+/* Compact ablation table (trial view) */
+.rank-table { border-collapse: collapse; width: 100%; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.rank-table th, .rank-table td { padding: 9px 12px; border-bottom: 1px solid var(--rule); }
+.rank-table thead th { font-weight: 600; color: var(--ink-2); font-size: 0.88rem; text-align: center; white-space: nowrap; }
+.rank-table thead th:first-child { text-align: left; color: var(--muted); font-weight: 500; }
+.rank-table thead th .key-svg { vertical-align: -3px; margin-right: 6px; }
+.rank-table thead th.ours { color: var(--ink); }
+.rank-table tbody th { text-align: left; font-weight: 500; }
+.rank-table td { text-align: center; color: var(--ink-2); }
+.rank-table td.ours { color: var(--ink); }
+.rank-table td.best { font-weight: 700; color: var(--ink); background: #eef1f6; }
+.rank-table tr.overall th, .rank-table tr.overall td { border-top: 2px solid var(--rule); font-weight: 700; }
+.rank-table tr.overall td:not(.best) { font-weight: 500; }
+.rank-note { color: var(--muted); font-size: 0.82rem; margin: 6px 0 0; }
+
+.families { margin: 4px 0 0; font-size: 0.9rem; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+.families dt { font-weight: 650; }
+.families dd { margin: 0; color: var(--ink-2); }
+
+/* Tables (also the table view of every chart) */
+.table-details { margin-top: 8px; text-align: left; }
+.table-details summary { cursor: pointer; color: var(--ink-2); font-size: 0.9rem; }
+.table-details[open] summary { margin-bottom: 8px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: var(--radius); }
+table.paper { border-collapse: collapse; width: 100%; font-size: 0.84rem; font-variant-numeric: tabular-nums; }
+table.paper th, table.paper td { padding: 6px 8px; text-align: center; white-space: nowrap; border-bottom: 1px solid var(--rule); }
+table.paper th { background: var(--surface-2); font-weight: 600; }
+table.paper td:first-child, table.paper th:first-child { text-align: left; position: sticky; left: 0; background: var(--surface); }
+table.paper th:first-child { background: var(--surface-2); }
+table.paper tr.group td { background: var(--surface-2); text-align: left; color: var(--ink-2); font-style: italic; }
+table.paper tr.ours td, table.paper tr.ours td:first-child { background: #eef1f6; }
+table.paper tr.ours td:first-child { font-weight: 650; }
+table.paper tr.rule td { border-top: 2px solid var(--rule); }
+table.paper th.span { border-bottom: 2px solid var(--rule); }
+table.paper th.sfx { box-shadow: inset 0 -3px 0 var(--sfx); }
+table.paper th.ins { box-shadow: inset 0 -3px 0 var(--ins); }
+table.paper th.bgm { box-shadow: inset 0 -3px 0 var(--bgm); }
+table.paper u { text-underline-offset: 2px; }
+
+/* Results */
+.stats-label { margin: 0 0 8px; font-weight: 650; }
+.stats { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 0 0 6px; }
+.stat { border: 1px solid var(--rule); border-radius: var(--radius); padding: 12px 14px; }
+.stat .value { display: block; font-size: 1.35rem; font-weight: 700; }
+.stat .label { display: block; font-size: 0.85rem; color: var(--ink-2); }
+
+/* Citation and footer */
+.bibtex { background: var(--surface-2); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; font-size: 0.85rem; }
+.footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px; padding-bottom: 40px; }
+
+@media (max-width: 860px) {
+  .demo-layout { grid-template-columns: 1fr; }
+  .demo-gt { padding-right: 0; border-right: 0; max-width: 420px; }
+  /* two per row: MMAudio | HunyuanVideo-Foley, ThinkSound | PrismAudio, AudioX | AudioMixdown */
+  .demo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-flow: row; }
+}
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  .hero { padding-top: 40px; }
+  .segmented button { padding: 6px 10px; }
+}
