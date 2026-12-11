@@ -171,7 +171,14 @@ table.paper u { text-underline-offset: 2px; }
 .stat .label { display: block; font-size: 0.85rem; color: var(--ink-2); }
 
 /* Citation and footer */
-.bibtex { background: var(--surface-2); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; font-size: 0.85rem; }
+.bibtex { background: var(--surface-2); border-radius: var(--radius); padding: 14px 16px; overflow-x: auto; font-size: 0.85rem; margin: 0; white-space: pre-wrap; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.copy-btn {
+  padding: 4px 12px; border: 1px solid var(--rule); border-radius: 6px;
+  background: var(--surface); color: var(--ink-2); font: inherit; font-size: 0.8rem; cursor: pointer;
+}
+.copy-btn:hover { color: var(--ink); border-color: var(--ink-2); }
+main { padding-bottom: 96px; } /* room below the last section (the citation) */
 .footer { color: var(--muted); font-size: 0.85rem; border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 16px; padding-bottom: 40px; }
 
 @media (max-width: 860px) {

@@ -126,4 +126,27 @@
   makeSegmented("task", TASKS);
   makeSegmented("clip", CLIPS);
   render();
+
+  // Copy buttons (the BibTeX entry). The Clipboard API needs a secure context; fall back to a text selection.
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const text = document.getElementById(btn.dataset.copy).textContent;
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        ta.remove();
+      }
+      btn.textContent = ok ? "Copied" : "Copy failed";
+      setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+    });
+  });
 })();
